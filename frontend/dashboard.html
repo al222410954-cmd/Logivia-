@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operación en vivo · LOGIVIA</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="lg-loading-overlay"><img src="assets/images/logo.svg" alt="Cargando"></div>
+  <div id="lg-topbar"></div>
+
+  <main class="lg-main">
+    <div class="container-fluid lg-container px-3 px-lg-4">
+
+      <!-- Encabezado -->
+      <div class="lg-page-head">
+        <div>
+          <div class="lg-eyebrow" data-sucursal>Sucursal</div>
+          <h1 class="lg-title">Tu operación, en tiempo real</h1>
+          <p class="lg-subtitle">Todo lo que necesitas para que cada pedido llegue a tiempo.</p>
+        </div>
+        <div class="actions">
+          <div class="dropdown">
+            <button class="btn btn-lg-ghost" data-bs-toggle="dropdown" aria-expanded="false" id="btn-hoy">
+              <i class="bi bi-calendar3 me-1"></i><span id="txt-hoy">Hoy</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end p-3" style="min-width:260px" id="resumen-dia">
+              <div class="small-2 text-muted text-uppercase fw-600 mb-2" style="letter-spacing:.08em">Resumen del día</div>
+              <div class="lg-kv"><span>Ventas</span><b id="r-ventas">—</b></div>
+              <div class="lg-kv"><span>Ticket promedio</span><b id="r-ticket">—</b></div>
+              <div class="lg-kv"><span>Pedidos ayer</span><b id="r-ayer">—</b></div>
+              <div class="lg-kv"><span>Cancelados hoy</span><b id="r-cancel">—</b></div>
+              <div class="lg-kv"><span>Atrasados ahora</span><b id="r-atras">—</b></div>
+            </div>
+          </div>
+          <button class="btn btn-lg-primary" id="btn-nuevo"><i class="bi bi-plus-lg me-1"></i>Nuevo pedido</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas estadísticas -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <article class="lg-card lg-stat">
+            <div class="label"><span>Pedidos de Hoy</span><i class="bi bi-receipt"></i></div>
+            <div class="value-row"><span class="value" id="s-pedidos"><span class="lg-skel" style="width:60px"></span></span><span id="s-variacion"></span></div>
+            <div class="hint" id="s-pedidos-hint">&nbsp;</div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="lg-card lg-stat">
+            <div class="label"><span>Entregas a Tiempo</span><i class="bi bi-stopwatch"></i></div>
+            <div class="value-row"><span class="value" id="s-atiempo"><span class="lg-skel" style="width:60px"></span></span><span id="s-meta"></span></div>
+            <div class="hint" id="s-atiempo-hint">&nbsp;</div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="lg-card lg-stat">
+            <div class="label"><span>Ratio Delivery vs Pick-up</span><i class="bi bi-truck"></i></div>
+            <div class="value-row"><span class="value" id="s-ratio"><span class="lg-skel" style="width:110px"></span></span></div>
+            <div class="d-flex gap-2 mt-2" title="Delivery / Pick-up">
+              <div class="lg-progress flex-grow-1"><div class="orange" id="s-bar-del" style="width:0"></div></div>
+              <div class="lg-progress flex-grow-1"><div class="green" id="s-bar-pick" style="width:0"></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Alertas -->
+      <div id="alertas" class="d-flex flex-column gap-2 mb-3"></div>
+
+      <!-- Pedidos activos -->
+      <section class="lg-card mb-3" aria-labelledby="t-pedidos">
+        <div class="lg-card-head">
+          <h2 id="t-pedidos">Pedidos <span id="t-pedidos-tipo">activos</span> <span class="lg-count" id="c-pedidos">0 pedidos</span></h2>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="lg-chip green" id="chip-vivo"><span class="lg-dot pulse"></span>En vivo</span>
+            <a href="cocina.html" class="btn btn-sm btn-lg-ghost" id="btn-ver-cocina"><i class="bi bi-display me-1"></i>Ver cocina</a>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap px-3 px-lg-4 py-2" style="border-bottom:1px solid var(--lg-border)">
+          <div class="lg-tabs" id="tabs-estado" role="tablist">
+            <button class="active" data-estado="activos">Activos <span class="n" data-n="activos">0</span></button>
+            <button data-estado="por_preparar">Por preparar <span class="n" data-n="por_preparar">0</span></button>
+            <button data-estado="en_cocina">En cocina <span class="n" data-n="en_cocina">0</span></button>
+            <button data-estado="listo">Listos <span class="n" data-n="listo">0</span></button>
+            <button data-estado="entregado">Entregados hoy <span class="n" data-n="entregado">0</span></button>
+            <button data-estado="cancelado">Cancelados <span class="n" data-n="cancelado">0</span></button>
+          </div>
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" id="f-tipo" style="width:auto" aria-label="Filtrar por tipo">
+              <option value="">Todos los tipos</option><option value="delivery">Delivery</option><option value="pickup">Pick-up</option>
+            </select>
+            <div class="lg-input-icon lg-search"><i class="bi bi-search"></i><input type="search" class="form-control form-control-sm" id="f-buscar" placeholder="Buscar cliente o #pedido"></div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table lg-table lg-table-pedidos">
+            <thead>
+              <tr><th>ID</th><th>Cliente</th><th>Tipo</th><th>Estado</th><th>Total</th><th class="text-end pe-4">Acciones</th></tr>
+            </thead>
+            <tbody id="tbody-pedidos">
+              <tr><td colspan="6"><span class="lg-skel"></span></td></tr>
+              <tr><td colspan="6"><span class="lg-skel"></span></td></tr>
+              <tr><td colspan="6"><span class="lg-skel"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lg-card-foot"><span id="foot-mostrando">Cargando…</span><span id="foot-importes">Importes en MXN</span></div>
+      </section>
+
+      <!-- Estadísticas gráficas -->
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <section class="lg-card h-100">
+            <div class="lg-card-head"><h3><i class="bi bi-bar-chart text-orange"></i>Actividad de hoy</h3><span class="small-2 text-muted">Pedidos por hora</span></div>
+            <div class="lg-card-body"><div style="height:220px"><canvas id="chart-horas" aria-label="Pedidos por hora" role="img"></canvas></div></div>
+          </section>
+        </div>
+        <div class="col-lg-4">
+          <section class="lg-card h-100">
+            <div class="lg-card-head"><h3><i class="bi bi-diagram-3 text-orange"></i>Flujo de la operación</h3></div>
+            <div class="lg-card-body" id="flujo"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="lg-footer"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chartjs/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

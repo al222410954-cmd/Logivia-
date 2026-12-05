@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso al sistema · LOGIVIA</title>
+  <meta name="description" content="LOGIVIA · Logística y gestión inteligente para restaurantes">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="lg-login">
+  <div class="lg-rings" aria-hidden="true"></div>
+
+  <main class="lg-login-wrap">
+    <section class="lg-login-card" aria-labelledby="titulo-login">
+      <img src="assets/images/logo.svg" alt="LOGIVIA" class="lg-login-logo">
+      <h1 id="titulo-login" class="visually-hidden">Acceso al sistema LOGIVIA</h1>
+
+      <!-- Paso 1: inicio de sesión -->
+      <form id="form-login" novalidate autocomplete="on">
+        <div id="login-alert" class="lg-login-alert d-none" role="alert"></div>
+
+        <div class="mb-3">
+          <label class="form-label" for="usuario">Usuario / Email</label>
+          <div class="lg-input-icon">
+            <i class="bi bi-person"></i>
+            <input type="text" class="form-control" id="usuario" name="usuario" placeholder="nombre@restaurante.com" required autocomplete="username" maxlength="160" autofocus>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="password">Contraseña</label>
+          <div class="lg-input-icon">
+            <i class="bi bi-lock"></i>
+            <input type="password" class="form-control pe-5" id="password" name="password" placeholder="••••••••••••" required autocomplete="current-password" maxlength="128">
+            <button type="button" class="btn-icon toggle" id="toggle-pass" aria-label="Mostrar contraseña" title="Mostrar contraseña"><i class="bi bi-eye-slash"></i></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="sucursal">Sucursal</label>
+          <div class="lg-input-icon">
+            <i class="bi bi-shop"></i>
+            <select class="form-select" id="sucursal" name="sucursal_id" required>
+              <option value="">Cargando sucursales…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="recordar">
+          <label class="form-check-label small text-muted" for="recordar">Mantener sesión en este equipo</label>
+        </div>
+
+        <button type="submit" class="btn btn-lg-primary w-100 lg-login-btn" id="btn-login">
+          <i class="bi bi-arrow-right-short"></i> Iniciar Sesión
+        </button>
+        <div class="text-center mt-3">
+          <a href="#" class="lg-login-link" id="link-recuperar">Recuperar acceso</a>
+        </div>
+      </form>
+
+      <!-- Paso 2: solicitar recuperación -->
+      <form id="form-recuperar" class="d-none" novalidate>
+        <h2 class="lg-login-h2">Recuperar acceso</h2>
+        <p class="text-muted small mb-3">Escribe el correo de tu cuenta y te enviaremos un enlace para restablecer tu contraseña.</p>
+        <div id="rec-alert" class="lg-login-alert d-none" role="alert"></div>
+        <div class="mb-3">
+          <label class="form-label" for="rec-email">Correo electrónico</label>
+          <div class="lg-input-icon"><i class="bi bi-envelope"></i><input type="email" class="form-control" id="rec-email" name="email" placeholder="nombre@restaurante.com" required></div>
+        </div>
+        <button type="submit" class="btn btn-lg-primary w-100 lg-login-btn"><i class="bi bi-send"></i> Enviar enlace</button>
+        <div class="text-center mt-3"><a href="#" class="lg-login-link" data-volver>Volver al inicio de sesión</a></div>
+      </form>
+
+      <!-- Paso 3: definir nueva contraseña (enlace con ?reset=token) -->
+      <form id="form-reset" class="d-none" novalidate>
+        <h2 class="lg-login-h2">Nueva contraseña</h2>
+        <p class="text-muted small mb-3">Define una contraseña segura de al menos 8 caracteres.</p>
+        <div id="reset-alert" class="lg-login-alert d-none" role="alert"></div>
+        <div class="mb-3">
+          <label class="form-label" for="reset-pass">Nueva contraseña</label>
+          <div class="lg-input-icon"><i class="bi bi-lock"></i><input type="password" class="form-control" id="reset-pass" name="password" required minlength="8" autocomplete="new-password"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="reset-pass2">Confirmar contraseña</label>
+          <div class="lg-input-icon"><i class="bi bi-lock"></i><input type="password" class="form-control" id="reset-pass2" name="confirmar" required minlength="8" autocomplete="new-password"></div>
+        </div>
+        <button type="submit" class="btn btn-lg-primary w-100 lg-login-btn"><i class="bi bi-check2"></i> Guardar contraseña</button>
+        <div class="text-center mt-3"><a href="#" class="lg-login-link" data-volver>Volver al inicio de sesión</a></div>
+      </form>
+    </section>
+
+    <p class="lg-login-secure"><i class="bi bi-shield-lock"></i> Acceso seguro · Solo personal autorizado</p>
+  </main>
+
+  <footer class="lg-login-footer">Logística y Gestión Inteligente para Restaurantes</footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

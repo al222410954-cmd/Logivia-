@@ -1,0 +1,18 @@
+/* LOGIVIA · Panel de operación */
+.lg-table-pedidos tbody td:first-child { color: var(--lg-text); }
+.lg-table-pedidos tbody tr.is-new td:first-child .id { color: var(--lg-orange); }
+.lg-table-pedidos tbody tr.is-late td:first-child { box-shadow: inset 3px 0 0 var(--lg-red); }
+.lg-table-pedidos tbody tr { cursor: pointer; }
+.lg-late-ico { color: var(--lg-red); margin-left: .35rem; animation: lgBlink 1.6s infinite; }
+@keyframes lgBlink { 50% { opacity: .35; } }
+.lg-badge-up { color: #34D399; background: var(--lg-green-soft); border: 1px solid rgba(16,185,129,.3); font-size: .7rem; font-weight: 600; padding: .2rem .5rem; border-radius: 6px; white-space: nowrap; }
+.lg-badge-down { color: #FCA5A5; background: var(--lg-red-soft); border: 1px solid rgba(239,68,68,.3); font-size: .7rem; font-weight: 600; padding: .2rem .5rem; border-radius: 6px; white-space: nowrap; }
+.lg-badge-meta { color: var(--lg-muted); background: rgba(255,255,255,.04); border: 1px solid var(--lg-border); font-size: .7rem; font-weight: 600; padding: .2rem .5rem; border-radius: 6px; }
+.lg-badge-meta.ok { color: #34D399; background: var(--lg-green-soft); border-color: rgba(16,185,129,.3); }
+.lg-flow-row { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; }
+.lg-flow-row + .lg-flow-row { border-top: 1px dashed var(--lg-border); }
+.lg-flow-row .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--lg-bg-2); border: 1px solid var(--lg-border); }
+.lg-flow-row .name { flex: 1; font-size: .8rem; }
+.lg-flow-row .name small { display: block; color: var(--lg-muted); font-size: .7rem; }
+.lg-flow-row .n { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#resumen-dia .lg-kv b { font-variant-numeric: tabular-nums; }

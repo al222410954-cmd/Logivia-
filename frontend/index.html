@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOGIVIA</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <style>html,body{background:#111318;margin:0;height:100%}</style>
+</head>
+<body>
+  <script src="js/api.js"></script>
+  <script>
+    // Redirige según la sesión: con sesión → sistema; sin sesión → login.
+    (function () {
+      var s = API.Session.get();
+      if (!s) return location.replace("login.html");
+      var u = s.usuario, p = u.rol === "admin" ? ["operacion"] : (u.permisos || []);
+      location.replace(p.indexOf("operacion") > -1 ? "dashboard.html"
+        : (p.indexOf("inventario") > -1 || p.indexOf("recetas") > -1) ? "inventario.html"
+        : p.indexOf("cocina") > -1 ? "cocina.html" : "login.html");
+    })();
+  </script>
+</body>
+</html>

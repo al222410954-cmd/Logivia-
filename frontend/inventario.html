@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario y recetas · LOGIVIA</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inventario.css">
+</head>
+<body>
+  <div class="lg-loading-overlay"><img src="assets/images/logo.svg" alt="Cargando"></div>
+  <div id="lg-topbar"></div>
+
+  <main class="lg-main">
+    <div class="container-fluid lg-container px-3 px-lg-4">
+
+      <div class="lg-page-head">
+        <div>
+          <div class="lg-eyebrow" data-sucursal>Sucursal</div>
+          <h1 class="lg-title">Inventario y recetas</h1>
+          <p class="lg-subtitle">Controla existencias, consumos y el costo real de cada receta.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-lg-ghost" id="btn-movimientos" data-perm="inventario"><i class="bi bi-arrow-left-right me-1"></i>Movimientos</button>
+          <button class="btn btn-lg-ghost" id="btn-productos" data-perm="recetas"><i class="bi bi-menu-button-wide me-1"></i>Productos del menú</button>
+          <button class="btn btn-lg-primary" id="btn-nuevo-insumo" data-perm="inventario"><i class="bi bi-plus-lg me-1"></i>Nuevo insumo</button>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="lg-inv-summary mb-3" id="resumen">
+        <button class="lg-card lg-mini" data-estado=""><span class="lbl"><i class="bi bi-box-seam"></i>Insumos registrados</span><b id="r-total">—</b></button>
+        <button class="lg-card lg-mini" data-estado="normal"><span class="lbl"><i class="bi bi-check-circle text-green"></i>Normal</span><b id="r-normal">—</b></button>
+        <button class="lg-card lg-mini" data-estado="bajo"><span class="lbl"><i class="bi bi-exclamation-triangle" style="color:#FBBF24"></i>Bajo inventario</span><b id="r-bajo">—</b></button>
+        <button class="lg-card lg-mini" data-estado="agotado"><span class="lbl"><i class="bi bi-x-octagon text-red"></i>Agotados</span><b id="r-agotado">—</b></button>
+        <div class="lg-card lg-mini"><span class="lbl"><i class="bi bi-cash-stack text-orange"></i>Valor del inventario</span><b id="r-valor">—</b></div>
+      </div>
+
+      <div id="alerta-stock" class="mb-3"></div>
+
+      <div class="row g-3">
+        <!-- A. Inventario de insumos -->
+        <div class="col-xl-8">
+          <section class="lg-card h-100" aria-labelledby="t-insumos">
+            <div class="lg-card-head">
+              <h2 id="t-insumos"><i class="bi bi-box-seam text-orange"></i>Inventario de insumos <span class="lg-count" id="c-insumos">0</span></h2>
+              <div class="d-flex gap-2 flex-wrap">
+                <div class="lg-input-icon lg-search"><i class="bi bi-search"></i><input type="search" class="form-control form-control-sm" id="f-q" placeholder="Buscar insumo por nombre" aria-label="Buscar insumo"></div>
+                <select class="form-select form-select-sm" id="f-categoria" style="width:auto" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+                <select class="form-select form-select-sm" id="f-estado" style="width:auto" aria-label="Filtrar por estado">
+                  <option value="">Todos los estados</option><option value="normal">Normal</option><option value="bajo">Bajo inventario</option><option value="agotado">Agotado</option><option value="alerta">Con alerta</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table lg-table lg-table-insumos">
+                <thead>
+                  <tr><th>Insumo</th><th>Categoría</th><th>Stock actual</th><th>Unidad</th><th>Stock mínimo</th><th>Estado</th><th class="text-end pe-4">Acciones</th></tr>
+                </thead>
+                <tbody id="tbody-insumos">
+                  <tr><td colspan="7"><span class="lg-skel"></span></td></tr>
+                  <tr><td colspan="7"><span class="lg-skel"></span></td></tr>
+                  <tr><td colspan="7"><span class="lg-skel"></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="lg-card-foot"><span id="foot-insumos">Cargando…</span><span>Las alertas se generan cuando el stock es igual o menor al mínimo</span></div>
+          </section>
+        </div>
+
+        <!-- B. Detalle de recetas y consumo -->
+        <div class="col-xl-4">
+          <section class="lg-card lg-receta-panel" id="recetas" aria-labelledby="t-recetas">
+            <div class="lg-card-head">
+              <h2 id="t-recetas"><i class="bi bi-journal-text text-orange"></i>Detalle de receta y consumo</h2>
+              <button class="btn btn-sm btn-lg-primary" id="btn-nueva-receta" data-perm="recetas"><i class="bi bi-plus-lg"></i> Receta</button>
+            </div>
+            <div class="lg-card-body">
+              <div class="d-flex gap-2 mb-3">
+                <select class="form-select" id="sel-receta" aria-label="Seleccionar receta"><option value="">Cargando recetas…</option></select>
+                <button class="btn-icon" id="btn-editar-receta" title="Editar receta" data-perm="recetas"><i class="bi bi-pencil"></i></button>
+                <button class="btn-icon danger" id="btn-eliminar-receta" title="Eliminar receta" data-perm="recetas"><i class="bi bi-trash3"></i></button>
+              </div>
+              <div id="receta-detalle"><div class="lg-empty"><i class="bi bi-journal"></i>Selecciona una receta</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="lg-footer"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chartjs/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>

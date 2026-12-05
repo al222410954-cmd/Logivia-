@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocina · LOGIVIA</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cocina.css">
+</head>
+<body class="lg-kds">
+  <div class="lg-loading-overlay"><img src="assets/images/logo.svg" alt="Cargando"></div>
+  <div id="lg-topbar"></div>
+
+  <main class="lg-kds-main">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="lg-kds-head">
+        <div class="d-flex align-items-center gap-3">
+          <img src="assets/images/logo.svg" alt="" class="lg-kds-logo">
+          <div>
+            <div class="lg-eyebrow mb-1"><span data-sucursal>Sucursal</span> · Cocina en vivo</div>
+            <h1 class="lg-title">Pantalla de cocina</h1>
+          </div>
+        </div>
+        <div class="lg-kds-stats" id="kds-stats">
+          <span class="lg-chip orange"><i class="bi bi-hourglass-split"></i><b id="k-por">0</b> por preparar</span>
+          <span class="lg-chip gray"><i class="bi bi-fire"></i><b id="k-coc">0</b> en cocina</span>
+          <span class="lg-chip green"><i class="bi bi-check2-circle"></i><b id="k-lis">0</b> listos</span>
+          <span class="lg-chip red d-none" id="k-atr-chip"><i class="bi bi-alarm"></i><b id="k-atr">0</b> atrasados</span>
+          <span class="lg-chip gray lg-hide-sm"><i class="bi bi-bag-check"></i><b id="k-desp">0</b> despachados (1 h)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="lg-kds-clock" id="reloj" aria-live="off">--:--</div>
+          <button class="btn btn-lg-ghost btn-icon-lg" id="btn-sonido" title="Activar sonido de nuevos pedidos" aria-pressed="false"><i class="bi bi-volume-mute"></i></button>
+          <button class="btn btn-lg-ghost btn-icon-lg" id="btn-refrescar" title="Actualizar ahora"><i class="bi bi-arrow-clockwise"></i></button>
+          <button class="btn btn-lg-primary" id="btn-full"><i class="bi bi-arrows-fullscreen me-1"></i><span>Pantalla completa</span></button>
+        </div>
+      </div>
+
+      <div class="lg-kds-board">
+        <section class="lg-kds-col" data-col="por_preparar" aria-labelledby="col-1">
+          <header><span class="lg-dot" style="color:var(--lg-orange)"></span><h2 id="col-1">Por preparar</h2><span class="lg-count" data-c="por_preparar">0</span></header>
+          <div class="lg-kds-list" data-list="por_preparar"></div>
+        </section>
+        <section class="lg-kds-col" data-col="en_cocina" aria-labelledby="col-2">
+          <header><span class="lg-dot" style="color:#CBD2DC"></span><h2 id="col-2">En cocina</h2><span class="lg-count" data-c="en_cocina">0</span></header>
+          <div class="lg-kds-list" data-list="en_cocina"></div>
+        </section>
+        <section class="lg-kds-col" data-col="listo" aria-labelledby="col-3">
+          <header><span class="lg-dot" style="color:var(--lg-green)"></span><h2 id="col-3">Listo para despacho</h2><span class="lg-count" data-c="listo">0</span></header>
+          <div class="lg-kds-list" data-list="listo"></div>
+        </section>
+      </div>
+      <div class="lg-kds-foot"><span><span class="lg-dot text-green me-1" id="kds-dot"></span><span id="kds-status">Actualización automática cada 8 s</span> · Última: <span id="lg-sync">--:--</span></span><span class="lg-hide-sm">Atajo: <kbd>F</kbd> pantalla completa · <kbd>R</kbd> actualizar</span></div>
+    </div>
+  </main>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cocina.js"></script>
+</body>
+</html>

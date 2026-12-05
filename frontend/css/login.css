@@ -1,0 +1,41 @@
+/* LOGIVIA · Pantalla de acceso */
+.lg-login {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #171A20 0%, #111318 60%, #0D0F13 100%);
+  overflow-x: hidden; position: relative;
+}
+.lg-rings {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 239px, rgba(255,255,255,.035) 240px 241px, transparent 242px),
+    radial-gradient(circle at 50% 50%, transparent 0 339px, rgba(255,255,255,.03) 340px 341px, transparent 342px),
+    radial-gradient(circle at 50% 50%, transparent 0 449px, rgba(255,255,255,.025) 450px 451px, transparent 452px),
+    radial-gradient(circle at 50% 50%, transparent 0 579px, rgba(255,255,255,.02) 580px 581px, transparent 582px),
+    radial-gradient(circle at 50% 50%, rgba(255,121,0,.05), transparent 45%);
+  animation: lgRingsIn 1.2s var(--lg-ease);
+}
+@keyframes lgRingsIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+.lg-login-wrap { position: relative; z-index: 1; width: 100%; max-width: 380px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; }
+.lg-login-card {
+  width: 100%; background: rgba(29,34,43,.92); border: 1px solid var(--lg-border); border-radius: 14px;
+  padding: 1.6rem 1.5rem 1.4rem; box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02) inset;
+  backdrop-filter: blur(6px); animation: lgCardIn .6s var(--lg-ease);
+}
+@keyframes lgCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lg-login-logo { display: block; width: 104px; height: 104px; margin: 0 auto 1.3rem; filter: drop-shadow(0 8px 24px rgba(255,121,0,.18)); }
+.lg-login .form-label { font-size: .78rem; }
+.lg-login .form-control, .lg-login .form-select { background-color: #171A21; height: 40px; }
+.lg-login-btn { height: 42px; display: flex; align-items: center; justify-content: center; gap: .35rem; font-size: .86rem; }
+.lg-login-btn i { font-size: 1.15rem; }
+.lg-login-link { color: var(--lg-orange-2); font-size: .8rem; font-weight: 500; }
+.lg-login-link:hover { color: var(--lg-orange); text-decoration: underline; }
+.lg-login-h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .35rem; }
+.lg-login-secure { margin: 1.4rem 0 0; color: var(--lg-muted-2); font-size: .74rem; display: flex; align-items: center; gap: .4rem; }
+.lg-login-footer { position: relative; z-index: 1; color: var(--lg-muted-2); font-size: .72rem; padding: 2.5rem 0 1.5rem; }
+.lg-login-alert { font-size: .78rem; border-radius: 8px; padding: .6rem .75rem; margin-bottom: 1rem; display: flex; gap: .5rem; align-items: flex-start; animation: lgShake .4s; }
+.lg-login-alert.error { background: var(--lg-red-soft); border: 1px solid rgba(239,68,68,.35); color: #FCA5A5; }
+.lg-login-alert.success { background: var(--lg-green-soft); border: 1px solid rgba(16,185,129,.35); color: #6EE7B7; animation: none; }
+.lg-login-alert.info { background: var(--lg-orange-soft); border: 1px solid rgba(255,121,0,.3); color: var(--lg-orange-2); animation: none; }
+@keyframes lgShake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (max-height: 700px) { .lg-login-logo { width: 80px; height: 80px; margin-bottom: 1rem; } .lg-login-footer { padding-top: 1.2rem; } }
